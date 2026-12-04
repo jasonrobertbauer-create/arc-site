@@ -528,8 +528,9 @@ const a=new Date(Math.max(add(L,14),add(now,1))),b=new Date(Math.max(add(L,30),a
 return {arc_loss_date:ymd(L),arc_remind_2w:ymd(a),arc_remind_1m:ymd(b),arc_remind_3m:ymd(c)}}
 async function addLead(name,email,why,msgEl,after,loss){
 let ok=false;if(sb){try{const r=await sb.from('leads').insert({name,email,situation:why,source:SRC});ok=!r.error}catch(_){}}
-try{const kf=new FormData();kf.append('email_address',email);kf.append('fields[first_name]',name);kf.append('fields[arc_situation]',why);const rd=remindDates(loss);if(rd)Object.entries(rd).forEach(([k,v])=>kf.append('fields['+k+']',v));fetch('https://app.kit.com/forms/10282244/subscriptions',{method:'POST',body:kf,mode:'no-cors'})}catch(_){}
-LS.set('joined',name);msgEl.textContent='Thank you, '+name+'. The workbook is on its way to '+email+(rd?', and each part of the checklist will arrive when it\'s due':'')+'. ';const dl=document.createElement('a');dl.href='/arc-kit.pdf';dl.textContent='Download the printable workbook (PDF) now';dl.setAttribute('download','');msgEl.append(dl);
+const rd=remindDates(loss);
+try{const kf=new FormData();kf.append('email_address',email);kf.append('fields[first_name]',name);kf.append('fields[arc_situation]',why);if(rd)Object.entries(rd).forEach(([k,v])=>kf.append('fields['+k+']',v));fetch('https://app.kit.com/forms/10282244/subscriptions',{method:'POST',body:kf,mode:'no-cors'})}catch(_){}
+LS.set('joined',name);msgEl.textContent='Thank you, '+name+'. The workbook is on its way to '+email+(rd?', and each part of the checklist will arrive when it\\'s due':'')+'. ';const dl=document.createElement('a');dl.href='/arc-kit.pdf';dl.textContent='Download the printable workbook (PDF) now';dl.setAttribute('download','');msgEl.append(dl);
 document.querySelectorAll('.mini').forEach(x=>x.hidden=true);$('#shareBox').hidden=false;after&&after()}
 $('#lead').addEventListener('submit',e=>{e.preventDefault();if($('#lHp').value)return;const name=$('#lName').value.trim(),email=$('#lEmail').value.trim(),why=$('#lWhy').value;
 addLead(name,email,why,$('#leadMsg'),()=>setTimeout(()=>goView(why.startsWith('I recently')||why.startsWith('I\\'m the')?'need':why.startsWith('I\\'m a ben')?'table':'catalog'),4000),$('#lDateRow').hidden?'':$('#lDate').value)});
