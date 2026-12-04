@@ -149,6 +149,9 @@ h1.vh{font-size:clamp(28px,4vw,40px)}
 section[data-v] :is(h1,h2):focus{outline:none}
 footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px}
 @media(max-width:560px){.cta{display:none}}
+.ph{margin:26px 0 8px}.ph img{display:block;width:100%;height:auto;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.ph figcaption{font-size:12px;color:var(--mute);margin-top:6px}.ph figcaption a{color:inherit}
+.ph.sm img{aspect-ratio:16/6!important}@media(max-width:640px){.ph img{aspect-ratio:4/3!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -196,6 +199,7 @@ footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px
 <text x="100" y="342" font-family="Inter,sans-serif" font-size="12" fill="var(--mute)">For</text><text x="220" y="342" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="var(--ink)">to be agreed</text>
 </g></svg>
 </div>
+<figure class="ph"><img src="https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&fit=crop&q=70&w=640 640w, https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width:1000px) 100vw, 920px" alt="Weathered hands winding an old pocket watch, with more watches laid out on a workbench behind" loading="lazy" decoding="async" style="aspect-ratio:16/7;object-position:;filter:sepia(.35) contrast(.95)" width="1200" height="525"><figcaption>Photo: <a href="https://unsplash.com/photos/50% 55%?utm_source=arc&amp;utm_medium=referral" rel="noopener">Travis Essinger</a> on Unsplash</figcaption></figure>
 <div class="grid3" style="margin-top:28px">
 <a class="tile" href="/need"><b>In times of need</b><span>What to do in the first 48 hours, two weeks, 90 days, and at distribution.</span></a>
 <a class="tile" href="/catalog"><b>Catalog your things</b><span>What to prepare, how to organize, exactly what to photograph and record.</span></a>
@@ -209,6 +213,7 @@ footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px
 <section data-v="need" class="band"><div class="wrap">
 <h1 class="vh">In times of need</h1>
 <p class="lede">Take it one phase at a time. Nothing here has to happen today except what's in the first phase.</p>
+<figure class="ph sm"><img src="https://images.unsplash.com/photo-1534768654272-e97681c3a2c7?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1534768654272-e97681c3a2c7?auto=format&fit=crop&q=70&w=640 640w, https://images.unsplash.com/photo-1534768654272-e97681c3a2c7?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1534768654272-e97681c3a2c7?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width:1000px) 100vw, 920px" alt="An older woman's hand resting under a baby's small hand" loading="lazy" decoding="async" style="aspect-ratio:16/7;object-position:" width="1200" height="525"><figcaption>Photo: <a href="https://unsplash.com/photos/50% 60%?utm_source=arc&amp;utm_medium=referral" rel="noopener">Rod Long</a> on Unsplash</figcaption></figure>
 <div class="count" id="needCount" aria-live="polite"></div><div class="bar"><i id="needBar" style="width:0"></i></div>
 <div id="phases"></div>
 <div class="row" style="margin-top:12px"><button id="printNeed" type="button">Print or save as PDF</button><button class="ghost" id="copyNeed" type="button">Copy checklist as text</button></div>
@@ -219,6 +224,7 @@ footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px
 <section data-v="catalog" class="band"><div class="wrap">
 <h1 class="vh">Catalog your physical things</h1>
 <p class="lede">Document first, decide later. A good catalog prevents most family disputes, because everyone is looking at the same list.</p>
+<figure class="ph"><img src="https://images.unsplash.com/photo-1453828423292-392a660a502f?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1453828423292-392a660a502f?auto=format&fit=crop&q=70&w=640 640w, https://images.unsplash.com/photo-1453828423292-392a660a502f?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1453828423292-392a660a502f?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width:1000px) 100vw, 920px" alt="Old black-and-white family photographs standing in a worn wooden box" loading="lazy" decoding="async" style="aspect-ratio:16/7;object-position:" width="1200" height="525"><figcaption>Photo: <a href="https://unsplash.com/photos/68% 55%?utm_source=arc&amp;utm_medium=referral" rel="noopener">Roman Kraft</a> on Unsplash</figcaption></figure>
 <div class="cols" id="catCols"></div>
 <div class="card"><h2 class="h3">The record for every object</h2>
 <p>Copy these fields into a notebook, a spreadsheet or ARC. One line per object.</p>
