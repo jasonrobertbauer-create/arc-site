@@ -16,6 +16,10 @@ const META = {
 "Find a personal property appraiser near you | ARC",
 "Find a credentialed personal property appraiser near you (ASA, AAA, ISA) and the questions to ask before you hire one. Free."
 ],
+"/conservators": [
+"Find a conservator to repair a family heirloom | ARC",
+"Find a professional conservator to repair or stabilize a damaged heirloom: paintings, glass, furniture, textiles, photographs, paper. What to ask before you hire. Free."
+],
 "/scales": [
 "Sentimental value vs. money: deciding what to keep | ARC",
 "Weigh each object twice, for money and for memory, and see what to keep, sell, give or talk through. A free tool for families."
@@ -29,7 +33,7 @@ const META = {
 "How ARC handles your email and anything you enter in the kit."
 ]
 };
-const SITEMAP = "<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'><url><loc>https://arccontinuity.com/</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/need</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/catalog</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/appraisers</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/scales</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/table</loc><lastmod>2026-12-03</lastmod></url></urlset>";
+const SITEMAP = "<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'><url><loc>https://arccontinuity.com/</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/need</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/catalog</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/appraisers</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/conservators</loc><lastmod>2026-12-04</lastmod></url><url><loc>https://arccontinuity.com/scales</loc><lastmod>2026-12-03</lastmod></url><url><loc>https://arccontinuity.com/table</loc><lastmod>2026-12-03</lastmod></url></urlset>";
 const ROBOTS = "User-agent: *\nAllow: /\nSitemap: https://arccontinuity.com/sitemap.xml\n";
 const FAVICON = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#7a5c2c'/><path d='M20 14h20l8 10v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z' fill='#f5f1e8'/><circle cx='32' cy='22' r='3.5' fill='#7a5c2c'/><text x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' fill='#7a5c2c'>ARC</text></svg>";
 const SEC = {"x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "permissions-policy": "camera=(), microphone=(), geolocation=()"};
@@ -158,7 +162,7 @@ footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Kit sections"><div class="wrap"><a class="mark" href="/" aria-label="ARC Continuity Kit, home">ARC</a>
 <div class="scroll" id="nav">
-<a href="/">Start</a><a href="/need">In times of need</a><a href="/catalog">Catalog your things</a><a href="/appraisers">Find an appraiser</a><a href="/scales">Two scales</a><a href="/table">Family table</a>
+<a href="/">Start</a><a href="/need">In times of need</a><a href="/catalog">Catalog your things</a><a href="/appraisers">Find an appraiser</a><a href="/conservators">Find a conservator</a><a href="/scales">Two scales</a><a href="/table">Family table</a>
 </div><a class="cta" href="/#kit">Get the free kit</a></div></nav>
 
 <main id="main" tabindex="-1">
@@ -189,6 +193,7 @@ footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px
 <a class="tile" href="/need"><b>In times of need</b><span>What to do in the first 48 hours, two weeks, 90 days, and at distribution.</span></a>
 <a class="tile" href="/catalog"><b>Catalog your things</b><span>What to prepare, how to organize, exactly what to photograph and record.</span></a>
 <a class="tile" href="/appraisers"><b>Find an appraiser</b><span>Credentialed appraisers near you, and what to ask before you hire one.</span></a>
+<a class="tile" href="/conservators"><b>Find a conservator</b><span>Repair or steady a damaged heirloom, and what to do until a professional sees it.</span></a>
 <a class="tile" href="/scales"><b>Two scales</b><span>Money and memory, weighed equally. Each object gets a plan.</span></a>
 <a class="tile" href="/table"><b>Family table</b><span>Count heirs, split by value, vote with points, talk it through, sign off.</span></a>
 </div>
@@ -232,6 +237,26 @@ footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px
 <div class="card"><h2 class="h3">What kind of value do you need?</h2><ul class="lst" id="valTypes"></ul></div>
 <div class="card"><h2 class="h3">Before you hire</h2><ul class="lst" id="hireQs"></ul></div>
 </div>
+</div></section>
+
+<!-- CONSERVATORS -->
+<section data-v="conservators" class="band"><div class="wrap">
+<h1 class="vh">Find a conservator</h1>
+<p class="lede">A conservator repairs and stabilizes damaged objects without erasing their history: a cracked vase, a flaking painting, a torn quilt, a faded photograph. Pick what needs care, enter where it is, and search the professional directories.</p>
+<div class="card">
+<div class="row">
+<div><label for="cvWhere">City, state or ZIP</label><input id="cvWhere" placeholder="Ithaca, NY"></div>
+<div><label for="cvCat">What needs care</label><select id="cvCat"></select></div>
+<div><label for="cvCountry">Country</label><select id="cvCountry"><option value="us">United States</option><option value="uk">United Kingdom and Ireland</option></select></div>
+<button type="button" id="cvGo">Show conservators</button>
+</div>
+<div id="cvOut" aria-live="polite" style="margin-top:16px"></div>
+</div>
+<div class="cols">
+<div class="card"><h2 class="h3">Until a conservator sees it</h2><ul class="lst" id="cvFirst"></ul></div>
+<div class="card"><h2 class="h3">Before you hire</h2><ul class="lst" id="cvQs"></ul></div>
+</div>
+<div class="card"><h2 class="h3">Conservator, restorer or appraiser?</h2><ul class="lst" id="cvWho"></ul></div>
 </div></section>
 
 <!-- SCALES -->
@@ -305,8 +330,8 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem('arc.'+k))??d}catc
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 /* ---------- routing ---------- */
-const views=['start','need','catalog','appraisers','scales','table','privacy'];
-const TITLES={start:"ARC Continuity Kit: what to do with a loved one's belongings",need:'What to do when someone dies: a checklist for the first 48 hours, 2 weeks and 90 days | ARC',catalog:"How to catalog a home's belongings for an estate | ARC",appraisers:'Find a personal property appraiser near you | ARC',scales:'Sentimental value vs. money: deciding what to keep | ARC',table:'How to divide personal belongings fairly among heirs | ARC',privacy:'Privacy | ARC Continuity Kit'};
+const views=['start','need','catalog','appraisers','conservators','scales','table','privacy'];
+const TITLES={start:"ARC Continuity Kit: what to do with a loved one's belongings",need:'What to do when someone dies: a checklist for the first 48 hours, 2 weeks and 90 days | ARC',catalog:"How to catalog a home's belongings for an estate | ARC",appraisers:'Find a personal property appraiser near you | ARC',conservators:'Find a conservator to repair a family heirloom | ARC',scales:'Sentimental value vs. money: deciding what to keep | ARC',table:'How to divide personal belongings fairly among heirs | ARC',privacy:'Privacy | ARC Continuity Kit'};
 const pathOf=v=>v==='start'?'/':'/'+v;
 const viewOf=p=>{const v=p.replace(/^\\/+|\\/+$/g,'');return views.includes(v)?v:'start'};
 {const h=location.hash.slice(1);if(views.includes(h))history.replaceState(null,'',pathOf(h)+location.search)}
@@ -391,6 +416,20 @@ DIRS.map(d=>\`<p><a href="\${d[1]}" target="_blank" rel="noopener">\${d[0]} →<
 \`<p><a href="https://www.google.com/maps/search/\${q}" target="_blank" rel="noopener">Map of nearby \${esc(c.toLowerCase())} appraisers →<span class="sr-only"> (opens in a new tab)</span></a><br><span class="status">Then check each name against the societies above.</span></p>\`});
 $('#valTypes').innerHTML=[['Fair market value','What a willing buyer pays a willing seller. Used for estates, taxes and fair division.'],['Replacement value','What it costs to buy again at retail. Used for insurance; usually the highest.'],['Marketable cash value','What it fetches quickly, after fees. Useful when an estate must sell.']].map(v=>\`<li><b>\${v[0]}.</b> \${v[1]}</li>\`).join('');
 $('#hireQs').innerHTML=['Are you credentialed (ASA, AAA or ISA) and USPAP-compliant?','Do you specialize in this category?','Do you charge hourly or flat? Never accept a fee based on a percentage of value.','Will you buy or broker these items? If yes, hire someone else.','Will I get a signed written report with photos and method?'].map(x=>\`<li>\${x}</li>\`).join('');
+
+/* ---------- conservators ---------- */
+const CVCAT=[['Paintings','paintings'],['Works on paper and prints','paper'],['Photographs and albums','photographs'],['Books, letters and documents','books'],['Glass and ceramics','glass ceramics'],['Furniture and wooden objects','furniture'],['Textiles, quilts and rugs','textiles'],['Silver, metals and jewelry','metals'],['Sculpture and stone','sculpture'],['Clocks and watches','clocks'],['Film, tape and other media','audiovisual media']];
+$('#cvCat').innerHTML=CVCAT.map((c,i)=>\`<option value="\${i}">\${c[0]}</option>\`).join('');
+const CVDIRS={us:[['American Institute for Conservation: Find a Conservator','https://www.culturalheritage.org/about-conservation/find-a-conservator','The main U.S. directory. Pick a specialty and material, then your location and a distance.']],
+uk:[['Icon: Find a Conservator','https://www.icon.org.uk/conservation-hub/find-a-conservator.html','Accredited conservators in the UK and Ireland. Filter by specialism, service and region.']]};
+$('#cvGo').addEventListener('click',()=>{const w=$('#cvWhere').value.trim(),c=CVCAT[+$('#cvCat').value],k=$('#cvCountry').value;
+const q=encodeURIComponent(c[1]+' conservator'+(w?' near '+w:''));
+$('#cvOut').innerHTML=\`<p class="status">Search for <b>\${esc(c[0].toLowerCase())}</b>\${w?' near <b>'+esc(w)+'</b>':''}. The directory opens in a new tab; choose the same specialty and enter your location there.</p>\`+
+CVDIRS[k].map(d=>\`<p><a href="\${d[1]}" target="_blank" rel="noopener">\${d[0]} →<span class="sr-only"> (opens in a new tab)</span></a><br><span class="status">\${d[2]}</span></p>\`).join('')+
+\`<p><a href="https://www.google.com/maps/search/\${q}" target="_blank" rel="noopener">Map of nearby \${esc(c[1])} conservators →<span class="sr-only"> (opens in a new tab)</span></a><br><span class="status">Anyone can call themselves a conservator. Check each name against the directory above.</span></p>\`});
+$('#cvFirst').innerHTML=['Don\\'t clean, glue, tape or polish it. Home repairs are the hardest damage for a conservator to undo.','Keep every fragment, however small. Wrap them in acid-free tissue or a clean paper envelope and label it.','Photograph it now, from every side, before anything else happens to it.','Keep it out of sun, damp and heat: an interior room, not the attic, basement or garage.','Move it as little as possible, supported from underneath, never by handles or rims.','Ask your appraiser before any treatment if value matters. Some repairs change what it is worth.'].map(x=>\`<li>\${x}</li>\`).join('');
+$('#cvQs').innerHTML=['Do you specialize in this material, and can I see past treatments of similar objects?','Will I get a written condition report and treatment proposal, with a cost estimate, before any work starts?','Are your treatments reversible, and will you document before and after with photographs?','Is the object insured while it is in your care?','Are you a member of the AIC or Icon, and do you follow its code of ethics?'].map(x=>\`<li>\${x}</li>\`).join('');
+$('#cvWho').innerHTML=[['Conservator','Stabilizes and repairs while keeping as much of the original as possible, and records what was done. The usual choice for heirlooms and anything of value.'],['Restorer','Often aims to make an object look new again. Fine for furniture in daily use; ask first for anything old or valuable.'],['Appraiser','Says what an object is worth. Get the value first if the family will sell, divide or insure it.']].map(v=>\`<li><b>\${v[0]}.</b> \${v[1]}</li>\`).join('');
 
 /* ---------- two scales ---------- */
 let scale=LS.get('scale',null)??[{id:uid(),n:'Grandmother\\'s sewing box',v:40,m:5},{id:uid(),n:'Oil painting, signed',v:6500,m:4},{id:uid(),n:'Mid-century credenza',v:2200,m:1},{id:uid(),n:'Kitchen appliances',v:300,m:0},{id:uid(),n:'Letters from 1962',v:0,m:5}];
@@ -489,7 +528,7 @@ document.querySelectorAll('.mini').forEach(x=>x.hidden=true);$('#shareBox').hidd
 $('#lead').addEventListener('submit',e=>{e.preventDefault();if($('#lHp').value)return;const name=$('#lName').value.trim(),email=$('#lEmail').value.trim(),why=$('#lWhy').value;
 addLead(name,email,why,$('#leadMsg'),()=>setTimeout(()=>goView(why.startsWith('I recently')||why.startsWith('I\\'m the')?'need':why.startsWith('I\\'m a ben')?'table':'catalog'),1600))});
 /* a short signup card at the foot of every tool */
-const MINI={need:['Get this checklist by email','Printable, plus three short notes on the weeks ahead.','I recently lost someone'],catalog:['Email me the catalog guide','The printable kit, so the list is in one place.','Planning ahead for my own things'],appraisers:['Email me the appraiser questions','Keep the questions to ask before you hire.','I\\'m the executor or trustee'],scales:['Email me the kit','The printable kit and a note on deciding what to keep.','Planning ahead for my own things'],table:['Email me the kit','For the family table and everything around it.','I\\'m a beneficiary']};
+const MINI={need:['Get this checklist by email','Printable, plus three short notes on the weeks ahead.','I recently lost someone'],catalog:['Email me the catalog guide','The printable kit, so the list is in one place.','Planning ahead for my own things'],appraisers:['Email me the appraiser questions','Keep the questions to ask before you hire.','I\\'m the executor or trustee'],conservators:['Email me the kit','Care steps for damaged heirlooms, and the rest of the kit.','Planning ahead for my own things'],scales:['Email me the kit','The printable kit and a note on deciding what to keep.','Planning ahead for my own things'],table:['Email me the kit','For the family table and everything around it.','I\\'m a beneficiary']};
 if(!joined)Object.entries(MINI).forEach(([v,[h,p,why]])=>{const sec=document.querySelector(\`section[data-v="\${v}"] .wrap\`);if(!sec)return;const f=document.createElement('form');f.className='card mini';f.setAttribute('aria-labelledby','mh-'+v);
 f.innerHTML=\`<h2 class="h3" id="mh-\${v}">\${h}</h2><p class="status">\${p} Free. No selling your address, ever.</p><div class="row"><div><label for="mn-\${v}">Your name</label><input id="mn-\${v}" autocomplete="given-name" required></div><div><label for="me-\${v}">Email</label><input id="me-\${v}" type="email" autocomplete="email" inputmode="email" required></div><button type="submit">Send it</button></div><p class="status" role="status" aria-live="polite" style="margin:10px 0 0"></p>\`;
 f.addEventListener('submit',e=>{e.preventDefault();addLead(f.querySelector('input').value.trim(),f.querySelector('[type=email]').value.trim(),why,f.querySelector('[role=status]'))});sec.appendChild(f)});
