@@ -95,8 +95,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
 .scroll a{flex:none;padding:10px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
 .scroll a.on{color:var(--ink);background:var(--goldbg)}
 section[data-v]{display:none}section[data-v].on{display:block}
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.tag{width:100%;max-width:380px;justify-self:center}
+.hero{max-width:680px}
 .lede{font-size:18px;color:var(--mute)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin:0 0 18px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
@@ -134,7 +133,7 @@ td input,td select{min-height:38px;padding:6px 8px}
 .status{font-size:13px;color:var(--mute)}
 .agree{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.tag{max-width:170px;order:1;margin-top:-8px}.quad{grid-template-columns:1fr}}
+@media(max-width:700px){.quad{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media print{nav,footer,button,.bar,#lead{display:none!important}section[data-v]{display:none!important}section[data-v].on{display:block!important}body{background:#fff;color:#000}}
@@ -184,20 +183,6 @@ footer a{color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px
 </form>
 <div class="card" id="shareBox" hidden><h2 class="h3">Know someone carrying this right now?</h2><p class="status" style="margin:0">The kit is free. Sending it to a sibling, a friend or an executor is often the most useful thing you can do this week.</p><div class="share" data-share></div></div>
 </div>
-<svg class="tag" viewBox="0 0 320 400" role="img" aria-label="Illustration: a hanging object tag reading ARC, number 0001">
-<defs><linearGradient id="tg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="var(--goldbg)"/><stop offset="1" stop-color="var(--panel)"/></linearGradient></defs>
-<path d="M160 0 C150 40 190 60 170 110" fill="none" stroke="var(--gold)" stroke-width="2"/>
-<g transform="rotate(-8 160 250)">
-<path d="M90 120 h140 l30 40 v200 a12 12 0 0 1 -12 12 h-176 a12 12 0 0 1 -12 -12 v-200 z" fill="var(--line)" transform="translate(6 8)" opacity=".6"/>
-<path d="M90 120 h140 l30 40 v200 a12 12 0 0 1 -12 12 h-176 a12 12 0 0 1 -12 -12 v-200 z" fill="url(#tg)" stroke="var(--gold)" stroke-width="1.5"/>
-<circle cx="160" cy="152" r="10" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.5"/>
-<text x="160" y="215" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="40" fill="var(--gold)" letter-spacing="8">ARC</text>
-<line x1="95" x2="225" y1="236" y2="236" stroke="var(--gold)" stroke-width=".8"/>
-<text x="100" y="264" font-family="Inter,sans-serif" font-size="12" fill="var(--mute)">No.</text><text x="220" y="264" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="var(--ink)">0001</text>
-<text x="100" y="290" font-family="Inter,sans-serif" font-size="12" fill="var(--mute)">Value</text><text x="220" y="290" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="var(--ink)">$ —</text>
-<text x="100" y="316" font-family="Inter,sans-serif" font-size="12" fill="var(--mute)">Story</text><text x="220" y="316" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="var(--ink)">♥ —</text>
-<text x="100" y="342" font-family="Inter,sans-serif" font-size="12" fill="var(--mute)">For</text><text x="220" y="342" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="var(--ink)">to be agreed</text>
-</g></svg>
 </div>
 <figure class="ph"><img src="https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&amp;fit=crop&amp;q=70&amp;w=1200" srcset="https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&amp;fit=crop&amp;q=70&amp;w=1200 1200w, https://images.unsplash.com/photo-1606750159182-3b3975faee66?auto=format&amp;fit=crop&amp;q=70&amp;w=1800 1800w" sizes="(max-width:1000px) 100vw, 920px" alt="Weathered hands winding an old pocket watch, with more watches laid out on a workbench behind" loading="lazy" decoding="async" width="1200" height="525" style="object-position:50% 55%;filter:sepia(.35) contrast(.95)"><figcaption>Photo: <a href="https://unsplash.com/photos/grayscale-photo-of-person-holding-pocket-watch-kFuIdETXrdc?utm_source=arc&amp;utm_medium=referral" rel="noopener">Travis Essinger</a> on Unsplash</figcaption></figure>
 <div class="grid3" style="margin-top:28px">
