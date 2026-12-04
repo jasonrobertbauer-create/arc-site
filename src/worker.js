@@ -39,9 +39,13 @@ const FAVICON = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><re
 const SEC = {"x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "permissions-policy": "camera=(), microphone=(), geolocation=()"};
 const res = (b, t, cc = "public, max-age=300") => new Response(b, {headers: {"content-type": t, "cache-control": cc, ...SEC}});
 const ea = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+import { saveReminder, unsubscribe, sendDue } from "./remind.js";
 export default {
-  async fetch(r) {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(sendDue(env)); },
+  async fetch(r, env) {
     const u = new URL(r.url); let p = u.pathname;
+    if (p === "/api/remind" && r.method === "POST") return saveReminder(r, env);
+    if (p === "/unsubscribe") return unsubscribe(u, env);
     if (p.length > 1 && p.endsWith("/")) { while (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1); return Response.redirect(u.origin + p + u.search, 301); }
     if (p === "/index.html") return Response.redirect(u.origin + "/" + u.search, 301);
     if (p === "/robots.txt") return res(ROBOTS, "text/plain;charset=UTF-8", "public, max-age=86400");
@@ -529,6 +533,7 @@ return {arc_loss_date:ymd(L),arc_remind_2w:ymd(a),arc_remind_1m:ymd(b),arc_remin
 async function addLead(name,email,why,msgEl,after,loss){
 let ok=false;if(sb){try{const r=await sb.from('leads').insert({name,email,situation:why,source:SRC});ok=!r.error}catch(_){}}
 const rd=remindDates(loss);
+if(rd)fetch('/api/remind',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({name:name,email:email,situation:why},rd))}).catch(()=>{});
 try{const kf=new FormData();kf.append('email_address',email);kf.append('fields[first_name]',name);kf.append('fields[arc_situation]',why);if(rd)Object.entries(rd).forEach(([k,v])=>kf.append('fields['+k+']',v));fetch('https://app.kit.com/forms/10282244/subscriptions',{method:'POST',body:kf,mode:'no-cors'})}catch(_){}
 LS.set('joined',name);msgEl.textContent='Thank you, '+name+'. The workbook is on its way to '+email+(rd?', and each part of the checklist will arrive when it\\'s due':'')+'. ';const dl=document.createElement('a');dl.href='/arc-kit.pdf';dl.textContent='Download the printable workbook (PDF) now';dl.setAttribute('download','');msgEl.append(dl);
 document.querySelectorAll('.mini').forEach(x=>x.hidden=true);$('#shareBox').hidden=false;after&&after()}
